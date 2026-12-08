@@ -21,7 +21,21 @@ export const SectionLayout = (
 		"px-4",
 		"items-center",
 		"justify-center",
+		"relative",
 	);
+
+	if (section !== "reference") {
+		const sidebarSeparator = document.createElement("div");
+		sidebarSeparator.classList.add(
+			"chronology-sidebar-separator",
+			"absolute",
+			"top-0",
+			"inset-x-4",
+			"border-t",
+			`border-${theme.color.primary}-500`,
+		);
+		sidebarContainer.appendChild(sidebarSeparator);
+	}
 
 	const mainContainer = document.createElement("div");
 	mainContainer.classList.add("w-3/4", "px-4");
@@ -44,7 +58,7 @@ export const SectionLayout = (
 	container.appendChild(mainContainer);
 
 	border.innerHTML = content;
-	sidebarContainer.innerHTML = sidebar || "";
+	sidebarContainer.insertAdjacentHTML("beforeend", sidebar || "");
 
 	return container;
 };

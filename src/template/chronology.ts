@@ -187,6 +187,7 @@ const addSection = async (
 		if (border) {
 			border.classList.remove("border-t");
 		}
+		html.querySelector(".chronology-sidebar-separator")?.remove();
 		if (html.getAttribute("data-type") === "reference") {
 			(html.childNodes[1].childNodes[0] as HTMLElement).classList.add("py-4");
 		}
