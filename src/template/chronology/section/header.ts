@@ -96,9 +96,10 @@ export function HeaderHtmlElement(
                         `
 														: ""
 												}
-                        ${basics.profiles
-													?.map(
-														(profile) => `
+                        ${
+													basics.profiles
+														?.map(
+															(profile) => `
                             <tr>
                                 <td class="pr-2">
                                     ${logos[profile.network.toLowerCase() as keyof typeof logos] || ""}
@@ -108,8 +109,9 @@ export function HeaderHtmlElement(
                                 </td>
                             </tr>
                         `,
-													)
-													.join("")}
+														)
+														.join("") ?? ""
+												}
                         ${([] as Language.Type[])
 													.map(
 														(language) => `
