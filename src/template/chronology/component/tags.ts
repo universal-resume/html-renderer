@@ -3,5 +3,5 @@ export const TagsHtmlElement = (
 	color: string,
 ): string => {
 	if (!tags || tags.length === 0) return "";
-	return `<div class="text-center">${tags.map((tag) => `<span class="mr-1 text-xs inline-flex items-center font-bold leading-sm uppercase px-1.5 py-0.5 bg-${color}-200 text-${color}-700 rounded-full">${tag}</span>`).join("")}</div>`;
+	return `<div class="flex flex-wrap justify-center gap-3.5">${tags.map((tag) => `<span class="text-xs inline-flex items-center font-semibold px-2 py-0.5 bg-${color}-200 text-${color}-800 rounded-full">${tag}</span>`).join("")}</div>`;
 };

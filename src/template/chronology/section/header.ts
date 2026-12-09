@@ -40,13 +40,14 @@ export function HeaderHtmlElement(
 	lang: Lang,
 ) {
 	const generateAvatarFromName = (name: string) => {
-		const initials = name
-			.split(" ")
-			.map((word) => word[0])
+		// First and last initials only, so long names stay readable.
+		const words = name.trim().split(/\s+/).filter(Boolean);
+		const initials = [words[0], words.length > 1 ? words.at(-1) : undefined]
+			.map((word) => word?.[0]?.toUpperCase() ?? "")
 			.join("");
 		return `
-            <div class="w-28 h-28 rounded-full border-4 border-${theme.color.secondary}-600 flex justify-center items-center bg-${theme.color.primary}-500">
-                <span class="text-5xl text-white tracking-widest">${initials}</span>
+            <div class="w-28 h-28 rounded-full border-4 border-${theme.color.primary}-200 flex justify-center items-center bg-${theme.color.primary}-700">
+                <span class="text-4xl font-semibold text-white tracking-wider">${initials}</span>
             </div>
         `;
 	};
@@ -131,18 +132,18 @@ export function HeaderHtmlElement(
                         ${
 													basics.contact?.email || basics.contact?.phone
 														? `
-                            <div class="flex items-center justify-center text-${theme.color.primary}-700 text-center break-all flex-col gap-2 p-4 font-bold bg-${theme.color.primary}-200 mt-4">
+                            <div class="flex items-center justify-center text-${theme.color.primary}-800 text-center break-all flex-col gap-1.5 px-3 py-3 font-semibold tracking-tight bg-${theme.color.primary}-200 mt-4">
                                 ${
 																	basics.contact?.email
 																		? `
-                                    <a href="mailto:${basics.contact.email}" class="text-sm flex items-center justify-center hover:underline">${basics.contact.email}</a>
+                                    <a href="mailto:${basics.contact.email}" class="text-xs flex items-center justify-center hover:underline">${basics.contact.email}</a>
                                 `
 																		: ""
 																}
                                 ${
 																	basics.contact?.phone
 																		? `
-                                    <a href="tel:${basics.contact.phone}" class="text-sm flex items-center justify-center hover:underline">${basics.contact.phone}</a>
+                                    <a href="tel:${basics.contact.phone}" class="text-xs tabular-nums flex items-center justify-center hover:underline">${basics.contact.phone}</a>
                                 `
 																		: ""
 																}
@@ -161,21 +162,21 @@ export function HeaderHtmlElement(
 							`
 									: `<div></div>`
 							}
-                        	<h1 class="text-2xl font-extrabold">${basics.name}</h1>
+                        	<h1 class="text-2xl font-bold tracking-tight text-gray-900">${basics.name}</h1>
 						</div>
-                        <p class="text-lg mt-1">${basics.headline}</p>
-                        ${basics.website ? `<p class="text-sm mt-1"><a href="${basics.website}" class="text-${theme.color.primary}-600">${basics.website}</a></p>` : ""}
+                        <p class="text-base font-medium text-gray-500 mt-1">${basics.headline}</p>
+                        ${basics.website ? `<p class="text-sm mt-1"><a href="${basics.website}" class="font-medium text-${theme.color.primary}-600">${basics.website}</a></p>` : ""}
                     </div>
-                    ${basics.summary ? `<p class="text-xs font-semibold p-4 mx-4 italic border border-${theme.color.primary}-500 border-2 rounded-xl text-justify">${basics.summary}</p>` : ""}
+                    ${basics.summary ? `<p class="text-[13px] leading-relaxed text-gray-900 mx-8 pl-4 py-1 border-l-4 border-${theme.color.primary}-500 text-justify italic">${basics.summary}</p>` : ""}
                     ${
 											skills?.length > 0
 												? `
-                        <div class="text-center">
+                        <div class="flex flex-wrap justify-center gap-3.5 px-4">
                                 ${skills
 																	.flatMap((skill) => skill.tags)
 																	.map(
 																		(skill) =>
-																			`<div class="m-1 text-xs inline-flex items-center font-bold leading-sm uppercase px-1.5 py-0.5 bg-${theme.color.primary}-200 text-${theme.color.primary}-700 rounded-full">${skill}</div>`,
+																			`<div class="text-xs inline-flex items-center font-semibold px-2 py-0.5 bg-${theme.color.primary}-200 text-${theme.color.primary}-800 rounded-full">${skill}</div>`,
 																	)
 																	.join("")}
                         </div>

@@ -27,9 +27,9 @@ export function PublicationHtmlElement(
 		build: () => {
 			const main = `
                 ${TitleHtmlElement({
-									title: `<span class="text-sm"><strong>${name}</strong></span>`,
+									title: `<span class="text-sm font-semibold text-gray-900">${name}</span>`,
 								})}
-				${publisher ? `<div class="text-xs italic text-center">${i18n[lang].published_at} ${publisher.name}</div>` : ""}
+				${publisher ? `<div class="text-xs text-gray-500 text-center">${i18n[lang].published_at} ${publisher.name}</div>` : ""}
                 ${LinkHtmlElement(url, theme)}
                 ${SummaryHtmlElement(summary)}
                 ${TagsHtmlElement(tags, theme.color.primary)}

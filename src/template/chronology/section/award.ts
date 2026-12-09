@@ -27,7 +27,7 @@ export function AwardHtmlElement(
 		build: () => {
 			const main = `
                 ${TitleHtmlElement({
-									title: `<span class="text-sm"><strong>${title}</strong> ${i18n[lang].from} <strong>${issuer.name}</strong></span>`,
+									title: `<span class="text-sm text-gray-900"><span class="font-semibold">${title}</span> <span class="text-gray-500">${i18n[lang].from}</span> <span class="font-semibold">${issuer.name}</span></span>`,
 								})}
                 ${LocationHtmlElement(location, theme)}
                 ${SummaryHtmlElement(summary)}

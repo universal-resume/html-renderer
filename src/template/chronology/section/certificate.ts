@@ -26,9 +26,9 @@ export function CertificateHtmlElement(
 		build: () => {
 			const main = `
                 ${TitleHtmlElement({
-									title: `<span class="text-sm"><strong>${name}</strong></span>`,
+									title: `<span class="text-sm font-semibold text-gray-900">${name}</span>`,
 								})}
-				<div class="text-xs italic">${i18n[lang].issued_by} ${issuer.name}</div>
+				<div class="text-xs text-gray-500">${i18n[lang].issued_by} ${issuer.name}</div>
                 ${LinkHtmlElement(url, theme)}
                 ${TagsHtmlElement(tags, theme.color.primary)}
             `;

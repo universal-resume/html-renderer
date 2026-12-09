@@ -1,5 +1,4 @@
 import type { Lang } from "../../../renderer.js";
-import { TagsHtmlElement } from "./tags.js";
 
 const mapping: Record<
 	string,
@@ -143,5 +142,5 @@ export const TypeHtmlElement = (
 	const item = mapping[type];
 	if (!item) return "";
 	const { label, icon } = item;
-	return TagsHtmlElement([`${icon} ${label[lang]}`], color);
+	return `<div class="text-center"><span class="text-xs inline-flex items-center font-semibold px-2 py-0.5 bg-${color}-200 text-${color}-800 rounded-full">${icon} ${label[lang]}</span></div>`;
 };

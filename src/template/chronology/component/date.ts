@@ -56,17 +56,17 @@ export const DateHtmlElement = (
 ): string => {
 	if (date) {
 		return `
-			<span class="text-xs text-white font-bold">${date.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
+			<span class="text-xs text-white font-semibold tabular-nums">${date.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
 		`;
 	}
 	if (startDate && !endDate) {
 		return `
-		<span class="text-xs text-white font-bold">${lang === "en" ? "From" : "Depuis"} ${startDate.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
+		<span class="text-xs text-white font-semibold tabular-nums">${lang === "en" ? "From" : "Depuis"} ${startDate.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
 		`;
 	}
 	if (startDate && endDate) {
 		return `
-			<span class="text-xs text-white font-bold">${startDate.toLocaleString(lang, { month: "short", year: "numeric" })} ➜ ${endDate.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
+			<span class="text-xs text-white font-semibold tabular-nums">${startDate.toLocaleString(lang, { month: "short", year: "numeric" })} ➜ ${endDate.toLocaleString(lang, { month: "short", year: "numeric" })}</span>
 		`;
 	}
 	return "";
@@ -87,24 +87,24 @@ export const SubDateHtmlElement = (
 	if (date) {
 		return lang === "en"
 			? `
-			<span class="text-xs text-white ">${diffInYearsAndMonths(date, new Date(), lang)} ago</span>
+			<span class="text-[11px] text-white/70 tabular-nums">${diffInYearsAndMonths(date, new Date(), lang)} ago</span>
 		`
 			: `
-			<span class="text-xs text-white ">Il y a ${diffInYearsAndMonths(date, new Date(), lang)}</span>
+			<span class="text-[11px] text-white/70 tabular-nums">Il y a ${diffInYearsAndMonths(date, new Date(), lang)}</span>
 		`;
 	}
 	if (startDate && !endDate) {
 		return `
-			<span class="text-xs text-white ">${diffInYearsAndMonths(startDate, new Date(), lang)}</span>
+			<span class="text-[11px] text-white/70 tabular-nums">${diffInYearsAndMonths(startDate, new Date(), lang)}</span>
 		`;
 	}
 	if (startDate && endDate) {
 		return lang === "en"
 			? `
-			<span class="text-xs text-white ">For ${diffInYearsAndMonths(startDate, endDate, lang)}</span>
+			<span class="text-[11px] text-white/70 tabular-nums">For ${diffInYearsAndMonths(startDate, endDate, lang)}</span>
 		`
 			: `
-			<span class="text-xs text-white ">Pendant ${diffInYearsAndMonths(startDate, endDate, lang)}</span>
+			<span class="text-[11px] text-white/70 tabular-nums">Pendant ${diffInYearsAndMonths(startDate, endDate, lang)}</span>
 		`;
 	}
 	return "";

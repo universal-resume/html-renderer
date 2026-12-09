@@ -42,10 +42,10 @@ export function EducationHtmlElement(
 		build: () => {
 			const main = `
 				${TitleHtmlElement({
-					title: `<span class="text-sm"><strong>${type}</strong> ${i18n[lang].in} <strong>${area}</strong></span>`,
+					title: `<span class="text-sm text-gray-900"><span class="font-semibold">${type}</span> <span class="text-gray-500">${i18n[lang].in}</span> <span class="font-semibold">${area}</span></span>`,
 				})}
                 <div class="flex gap-1">
-                    <span class="text-sm font-semibold">${organization.name}</span>
+                    <span class="text-xs font-medium text-gray-500">${organization.name}</span>
                     ${LinkHtmlElement(url, theme)}
                 </div>
                 ${LocationHtmlElement(location, theme)}

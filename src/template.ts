@@ -19,10 +19,35 @@ export type RendererActions = {
 	getPages: () => Page[];
 };
 
+const FONT_URL =
+	"https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.1/index.css";
+
+const loadFont = async () => {
+	if (!document.getElementById("page-font")) {
+		const link = document.createElement("link");
+		link.id = "page-font";
+		link.rel = "stylesheet";
+		link.href = FONT_URL;
+		const loaded = new Promise((resolve) => {
+			link.addEventListener("load", resolve);
+			link.addEventListener("error", resolve);
+		});
+		document.head.appendChild(link);
+		await loaded;
+	}
+	// Sections are measured to split pages, so the font must be ready first.
+	await Promise.all(
+		[400, 500, 600, 700].map((weight) =>
+			document.fonts.load(`${weight} 12px "Inter Variable"`).catch(() => []),
+		),
+	);
+};
+
 const createPageStyles = () => {
 	const styles = document.getElementById("page-styles");
 	if (!styles) {
 		const pageStyles = document.createElement("style");
+		pageStyles.id = "page-styles";
 		pageStyles.type = "text/css";
 		pageStyles.innerHTML = `
             .page {
@@ -33,6 +58,10 @@ const createPageStyles = () => {
                 background-color: white;
                 box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
                 margin-top: 32px;
+                font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+                font-feature-settings: "cv11", "ss01";
+                color: #1f2937;
+                -webkit-font-smoothing: antialiased;
             }
             .page:last-child {
                 margin-bottom: 32px;
@@ -90,15 +119,17 @@ export const Template = (id: TemplateId = DEFAULT_TEMPLATE) => {
 	const getPages = () => pages;
 
 	return {
-		render: (
+		render: async (
 			resume: Resume.Type,
 			domElement: HTMLElement,
 			theme: Theme,
 			lang: Lang,
-		) =>
-			renderer(resume, theme, lang, {
+		) => {
+			await loadFont();
+			return renderer(resume, theme, lang, {
 				addPage: addPage(domElement),
 				getPages,
-			}),
+			});
+		},
 	};
 };

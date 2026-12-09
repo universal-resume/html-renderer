@@ -35,6 +35,22 @@ export const SectionLayout = (
 			`border-${theme.color.primary}-500`,
 		);
 		sidebarContainer.appendChild(sidebarSeparator);
+
+		const sidebarArrow = document.createElement("div");
+		sidebarArrow.classList.add(
+			"absolute",
+			"left-full",
+			"top-1/2",
+			"-translate-y-1/2",
+			"z-10",
+			"w-0",
+			"h-0",
+			"border-y-8",
+			"border-y-transparent",
+			"border-l-8",
+			`border-l-${theme.color.primary}-900`,
+		);
+		sidebarContainer.appendChild(sidebarArrow);
 	}
 
 	const mainContainer = document.createElement("div");

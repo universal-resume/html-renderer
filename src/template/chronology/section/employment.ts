@@ -41,7 +41,7 @@ export function EmploymentHtmlElement(
 		build: () => {
 			const main = `
                 ${TitleHtmlElement({
-									title: `<span class="text-sm"><strong>${position}</strong> ${i18n[lang].at} <strong>${organization.name}</strong></span>`,
+									title: `<span class="text-sm text-gray-900"><span class="font-semibold">${position}</span> <span class="text-gray-500">${i18n[lang].at}</span> <span class="font-semibold">${organization.name}</span></span>`,
 								})}
                 ${LocationHtmlElement(location, theme)}
                 ${LinkHtmlElement(url, theme)}
