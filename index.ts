@@ -67,9 +67,34 @@ window.addEventListener("load", async () => {
 	let lang: Lang = DEFAULT_LANG;
 	(document.getElementById("langName") as HTMLButtonElement).textContent = LANGUAGES[DEFAULT_LANG].label;
 
-	const resumeChanged = async (location: string) => {
+	let resumeIndex = 0;
+
+	const resumeAt = (index: number) =>
+		resumes[(index + resumes.length) % resumes.length];
+
+	const resumeChanged = async (index: number) => {
+		resumeIndex = (index + resumes.length) % resumes.length;
+
+		const resumeName = document.getElementById("resumeName");
+		if (resumeName) {
+			resumeName.textContent = resumeAt(resumeIndex).name;
+		}
+		const previousName = document.getElementById("previousResumeName");
+		if (previousName) {
+			previousName.textContent = resumeAt(resumeIndex - 1).name;
+		}
+		const nextName = document.getElementById("nextResumeName");
+		if (nextName) {
+			nextName.textContent = resumeAt(resumeIndex + 1).name;
+		}
+
+		const requestedIndex = resumeIndex;
 		try {
-			json = await loadJson(location);
+			const loaded = await loadJson(resumeAt(requestedIndex).location);
+			if (requestedIndex !== resumeIndex) {
+				return;
+			}
+			json = loaded;
 
 			await render();
 		} catch (error) {
@@ -137,26 +162,35 @@ window.addEventListener("load", async () => {
 		}
 	}
 
-	await render();
+	await resumeChanged(0);
+
+	document
+		.getElementById("previousResume")
+		?.addEventListener("click", () => resumeChanged(resumeIndex - 1));
+	document
+		.getElementById("nextResume")
+		?.addEventListener("click", () => resumeChanged(resumeIndex + 1));
+	document.addEventListener("keydown", (event) => {
+		if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+			return;
+		}
+		if (event.key === "ArrowLeft") {
+			resumeChanged(resumeIndex - 1);
+		} else if (event.key === "ArrowRight") {
+			resumeChanged(resumeIndex + 1);
+		}
+	});
 
 	const dropdownResume = document.getElementById("dropdownResume");
 	const resumeList = dropdownResume?.querySelector("ul");
 
 	if (resumeList) {
-		for (const resume of resumes) {
+		for (const [index, resume] of resumes.entries()) {
 			const li = document.createElement("li");
 
 			li.classList.add("cursor-pointer", "block", "px-4", "py-1", "hover:font-bold", "flex", "items-center", "gap-2");
 			li.textContent = resume.name;
-			li.addEventListener("click", async () => {
-				const resumeName = document.getElementById("resumeName");
-
-				if (resumeName) {
-					resumeName.textContent = resume.name;
-				}
-
-				await resumeChanged(resume.location);
-			});
+			li.addEventListener("click", () => resumeChanged(index));
 
 			resumeList.appendChild(li);
 		}
