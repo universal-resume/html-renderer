@@ -19,6 +19,7 @@ export const SectionLayout = (
 		"flex-col",
 		"gap-1",
 		"px-4",
+		"py-4",
 		"items-center",
 		"justify-center",
 		"relative",
