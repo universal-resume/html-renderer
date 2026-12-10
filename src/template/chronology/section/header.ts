@@ -164,7 +164,7 @@ export function HeaderHtmlElement(
 							}
                         	<h1 class="text-2xl font-bold tracking-tight text-gray-900">${basics.name}</h1>
 						</div>
-                        <p class="text-base font-medium text-gray-500 mt-1">${basics.headline}</p>
+                        <p class="text-lg font-medium text-gray-500 mt-1">${basics.headline}</p>
                         ${basics.website ? `<p class="text-sm mt-1"><a href="${basics.website}" class="font-medium text-${theme.color.primary}-600">${basics.website}</a></p>` : ""}
                     </div>
                     ${basics.summary ? `<p class="text-[13px] leading-relaxed text-gray-900 mx-8 pl-4 py-1 border-l-4 border-${theme.color.primary}-500 text-justify italic">${basics.summary}</p>` : ""}

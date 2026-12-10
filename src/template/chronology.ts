@@ -114,7 +114,7 @@ const createPage = (theme: Theme, actions: RendererActions): CurrentPage => {
 			"w-1/4",
 			"h-full",
 			`bg-${theme.color.primary}-900`,
-			`text-${theme.color.primary}-700`,
+			`text-${theme.color.primary}-700/60`,
 		);
 		sidebar.style.backgroundImage =
 			"repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 6px)";
