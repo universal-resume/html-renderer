@@ -1,9 +1,11 @@
 import type { Resume } from "@universal-resume/ts-schema";
 import type { Lang, Theme } from "./renderer.js";
 import { chronology } from "./template/chronology.js";
+import { classic } from "./template/classic.js";
 
 export const TEMPLATES = {
 	chronology: chronology,
+	classic: classic,
 } as const;
 export const DEFAULT_TEMPLATE: TemplateId = "chronology";
 
