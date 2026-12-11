@@ -1,6 +1,6 @@
 import { examples } from "@universal-resume/json-examples";
 import { DEFAULT_LANG, Lang, LANGUAGES, Renderer } from "./src/renderer.js";
-import { TemplateId } from "./src/template.js";
+import { TEMPLATES, TemplateId } from "./src/template.js";
 import defaultJson from './resume.json'
 
 const COLORS = ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "slate", "gray", "zinc", "stone"];
@@ -61,7 +61,19 @@ async function loadJson(location: string) {
 
 window.addEventListener("load", async () => {
 	let json = defaultJson;
-	let template: TemplateId = "chronology" as const;
+	const templates = Object.keys(TEMPLATES) as TemplateId[];
+	const requested = new URLSearchParams(location.search).get("template") as TemplateId | null;
+	let template: TemplateId = requested && templates.includes(requested) ? requested : "chronology";
+	const templateButton = document.getElementById("templateName") as HTMLButtonElement;
+	templateButton.textContent = template;
+	templateButton.addEventListener("click", async () => {
+		template = templates[(templates.indexOf(template) + 1) % templates.length];
+		templateButton.textContent = template;
+		const url = new URL(location.href);
+		url.searchParams.set("template", template);
+		history.replaceState(null, "", url);
+		await render();
+	});
 	let primaryColor = "indigo";
 	let secondaryColor = "rose";
 	let lang: Lang = DEFAULT_LANG;
