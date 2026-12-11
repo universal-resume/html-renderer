@@ -14,6 +14,8 @@ Pass `template` to the renderer, or switch it with the button at the top right o
 
 Templates are independent: each one has its own file and folder, and shares nothing with the others but the page.
 
+`chronology` (in its header) and `accent` (key skills) show the first 10 skill tags, in the order of the list, so it should start with the most important. `classic` lists them all, one line per category.
+
 ## How to use
 1. Clone this repository and be sure to have NodeJS installed.
 2. Replace the `resume.json` file content by your own resume data following the [universal-resume json-schema](https://github.com/universal-resume/json-schema/blob/main/schema.json), or if you prefere the [universal-resume effect-schema](https://github.com/universal-resume/ts-schema/blob/main/src/resume.ts)

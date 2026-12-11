@@ -25,6 +25,12 @@ const flagsMapping: Record<string, string> = {
 	Dutch: "nl",
 };
 
+/**
+ * Badges in the header, the first of the list: they must stay readable at a
+ * glance. The rest of the list is kept in the resume, not shown here.
+ */
+const MAX_SKILLS = 10;
+
 const i18n = {
 	en: {
 		available: "Available",
@@ -176,6 +182,7 @@ export function HeaderHtmlElement(
                         <div class="flex flex-wrap justify-center gap-3.5 px-4">
                                 ${skills
 																	.flatMap((skill) => skill.tags)
+																	.slice(0, MAX_SKILLS)
 																	.map(
 																		(skill) =>
 																			`<div class="text-xs inline-flex items-center font-semibold px-2 py-0.5 bg-${theme.color.primary}-200 text-${theme.color.primary}-800 rounded-full">${skill}</div>`,

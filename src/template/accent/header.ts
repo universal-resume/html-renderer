@@ -55,8 +55,11 @@ export const HeaderHtmlElement = (
 	return section;
 };
 
+/** Key skills shown, the first of the list: the rest is kept, not shown. */
+const MAX_KEY_SKILLS = 10;
+
 /**
- * Every skill tag as a badge. The first ones, the most important in a
+ * The first skill tags as badges. The first ones, the most important in a
  * tailored resume, are tinted with the theme's color; the rest are outlined.
  */
 export const KeySkillsHtmlElement = (
@@ -66,7 +69,9 @@ export const KeySkillsHtmlElement = (
 ): HTMLElement | undefined => {
 	const tags = [
 		...new Set(skills.flatMap((skill) => skill.tags ?? []).map(clean)),
-	].filter(Boolean);
+	]
+		.filter(Boolean)
+		.slice(0, MAX_KEY_SKILLS);
 	if (tags.length === 0) return undefined;
 
 	const section = document.createElement("section");
